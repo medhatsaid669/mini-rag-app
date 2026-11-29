@@ -7,10 +7,14 @@ from controllers import DataController, ProcessController  # pyright: ignore[rep
 import aiofiles  # pyright: ignore[reportMissingImports, reportMissingModuleSource]
 from models import ResponseSignal
 import logging
+
+from models.enums.AssetTypeEnum import AssetTypeEnum
 from .schemes.data import ProcessDataRequest  # pyright: ignore[reportMissingImports]   
 from models.ProjectModel import ProjectModel  # pyright: ignore[reportMissingImports, reportUnusedImport]   
 from models.db_schemes.project import Project  # pyright: ignore[reportMissingImports, reportUnusedImport]  
-from models.db_schemes import DataChunk  # pyright: ignore[reportMissingImports, reportUnusedImport]  
+from models.db_schemes import DataChunk, Asset  # pyright: ignore[reportMissingImports, reportUnusedImport]  
+from models.AssetsModel import AssetsModel  # pyright: ignore[reportMissingImports, reportUnusedImport]  
+from models.enums.AssetTypeEnum import AssetTypeEnum  # pyright: ignore[reportMissingImports, reportUnusedImport]   
 
 
 
@@ -68,7 +72,18 @@ async def upload_data(request: Request, project_id: str, file: UploadFile = File
             content={"message": f"Error occurred while uploading file: {str(e)}"}
         )
 
+    # Store the asset information in the database
+    asset_data = Asset(
+        name=file.filename,
+        path=file_path,
+        project_id=project_id,
+        type=AssetTypeEnum.FILE.value,
+        size=os.path.getsize(file_path)
+    )
+    asset_model = await AssetsModel.create_instance(data_controller.db_client)
+    created_asset = asset_model.create_asset(asset_data.model_dump())    
 
+    # Return a success response
     return JSONResponse(
         status_code=status.HTTP_200_OK,
         content={ 

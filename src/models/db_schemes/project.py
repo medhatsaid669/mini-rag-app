@@ -14,6 +14,8 @@ except ImportError:
         return validator(*fields, **kwargs)
 
 
+
+
 # Define the Project model
 class Project(BaseModel):
     id: Optional[str] = Field(default=None, alias="_id")
@@ -37,3 +39,14 @@ class Project(BaseModel):
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
 
+
+    @classmethod
+    def get_index(cls) -> str:
+        return [ 
+            {
+            
+                "name": "name_index",
+                "fields": [("name", 1)],
+                "unique": True,
+            }
+        ]   

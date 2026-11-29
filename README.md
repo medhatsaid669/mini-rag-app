@@ -58,6 +58,8 @@ $ cp assets/.env.example .env
 ```bash
 $ cd docker
 $ sudo docker compose up -d
+
+docker compose -f docker/docker-compose.yml up -d
 ```
 
 ## Run the FastAPI server

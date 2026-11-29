@@ -8,6 +8,34 @@ class ProjectModel(BaseDataModel):
         super().__init__(db_client) 
         self.collection_name = DataBaseEnums.PROJECTS.value 
 
+    @classmethod
+    async def create_instance(cls, db_client):
+        """
+        Create an instance of the ProjectModel class.
+
+        Args:
+            db_client: The database client to be used for database operations.
+
+        Returns:
+            ProjectModel: An instance of the ProjectModel class.
+        """
+        instance = cls(db_client)
+        await instance.initialize_collection(db_client)
+        return instance   
+
+    async def initialize_collection(self, db_client):
+        """
+        Initialize the collection by creating indexes.
+
+        This method creates the necessary indexes for the collection based on the defined schema.
+        It should be called during the initialization of the ProjectModel instance.
+
+        Returns:
+            None
+        """
+        # Create indexes for the collection based on the defined schema
+        await self.create_indexes(project.Project.get_index())  
+
 
     def create_project(self, project_data: dict) -> dict:
         """

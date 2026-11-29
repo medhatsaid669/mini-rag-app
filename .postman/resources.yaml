@@ -4,4 +4,10 @@ workspace:
 
 localResources:
   collections:
-    - ../src/assets/mini-rag-app.postman_collection.json
+    - ../src/assets/mini-rag-app
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../src/assets/mini-rag-app: 51831383-aace06c2-d7f5-414d-8e75-8e5bcb6d0638

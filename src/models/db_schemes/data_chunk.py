@@ -28,3 +28,14 @@ class DataChunk(BaseModel):
     class Config:
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
+
+
+    @classmethod
+    def get_index(cls) -> str:
+            return [ 
+                {
+                    "name": "project_id_chunk_index_index",
+                    "fields": [("project_id", 1), ("chunk_index", 1)],
+                    "unique": True,
+                }
+            ]

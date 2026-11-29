@@ -9,6 +9,34 @@ class ChunkModel(BaseDataModel):
         super().__init__(db_client) 
         self.collection_name = DataBaseEnums.CHUNKS.value 
 
+    @classmethod
+    async def create_instance(cls, db_client):
+        """
+        Create an instance of the ChunkModel class.
+
+        Args:
+            db_client: The database client to be used for database operations.
+
+        Returns:
+            ChunkModel: An instance of the ChunkModel class.
+        """
+        instance = cls(db_client)
+        await instance.initialize_collection(db_client)
+        return instance
+
+    async def initialize_collection(self, db_client):
+        """
+        Initialize the collection by creating indexes.
+
+        This method creates the necessary indexes for the collection based on the defined schema.
+        It should be called during the initialization of the ChunkModel instance.
+
+        Returns:
+            None
+        """
+        # Create indexes for the collection based on the defined schema
+        await self.create_indexes(DataChunk.DataChunk.get_index())  
+
     def create_chunk(self, chunk_data: dict) -> dict:
         """
         Create a new data chunk in the database.

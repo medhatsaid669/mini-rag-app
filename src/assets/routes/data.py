@@ -28,7 +28,7 @@ async def upload_data(request: Request, project_id: str, file: UploadFile = File
         app_settings: Settings = Depends(get_settings)):
 
     # Check if the project exists
-    project = project_model.get_project_by_id(project_id)
+    project = await project_model.get_project_by_id.create_instance(project_id)
     if not project:
         return JSONResponse(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -39,7 +39,7 @@ async def upload_data(request: Request, project_id: str, file: UploadFile = File
         )
 
     # Delete all existing chunks for this project
-    chunk_model = data_controller.get_chunk_model()
+    chunk_model = await data_controller.get_chunk_model.create_instance(data_controller.db_client)
     deleted_count = chunk_model.delete_chunks_by_project_id(project_id)
     logging.info(f"Deleted {deleted_count} chunks for project {project_id}")
 
@@ -83,7 +83,7 @@ async def process_data(project_id: str, request: ProcessDataRequest,
         data_controller: DataController = Depends(DataController),
         app_settings: Settings = Depends(get_settings)): 
 
-        project = data_controller.get_project_by_id(project_id)
+        project = await data_controller.get_project_by_id(project_id)
         if not project:
             return JSONResponse(
                 status_code=status.HTTP_404_NOT_FOUND,
